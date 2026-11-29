@@ -1,0 +1,36 @@
+# =====================================================
+# Model / Training Configuration
+# =====================================================
+
+training:
+  dataset_dir: dataset.location
+  epochs: 40
+  start_epoch: ${start_epoch}        # used when resuming training
+  batch_size: 2
+  grad_accum_steps: 8
+  learning_rate: 1e-4
+  image_size: 640
+  amp: true
+  ema: true
+  output_dir: ${CHECKPOINT_DIR}
+
+  early_stopping:
+    enabled: true
+    patience: 10
+
+# =====================================================
+# Evaluation Configuration
+# =====================================================
+
+evaluation:
+  confidence_threshold: 0.5
+  iou_threshold: 0.5
+  batch_size: 2
+
+# =====================================================
+# Visualization / Analysis Settings
+# =====================================================
+
+analysis:
+  num_success_examples: 7
+  num_failure_examples: 3
